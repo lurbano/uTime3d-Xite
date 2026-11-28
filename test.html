@@ -1,0 +1,121 @@
+<html><head>
+    <meta http-equiv="content-type" content="text/html; charset=windows-1252">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"> 
+    <title>Timeline Maker</title> 
+    <script type="text/javascript" src="./x3dom.js"> </script> 
+    <link rel="stylesheet" type="text/css" href="./x3dom.css"> 
+    <link rel="stylesheet" type="text/css" href="./uTime3d.css"> 
+    <script type="text/javascript" src="./uTime3d.js"> </script> 
+    <script type="text/javascript" src="./uTimeline.js"> </script> 
+
+    <style>
+        #x3Spot {
+            width: 500px;
+            height: 500px;
+        }
+        #workArea {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border: 1px solid black;
+            left: 520px;
+        }
+
+        #area2d {
+            height: 150px;
+            border: 1px solid blue;
+        }
+        #area3d {
+            /* height: 50px; */
+            width: 510px;
+            border: 1px solid red;
+        }
+        
+    </style>   
+
+</head> 
+
+<body> 
+
+    <div id="area2d"><svg width="1000" height="100" fill="lightblue" stroke="green" stroke-width="2"><rect width="1000" height="100" fill="lightblue"></rect><rect height="20" fill="blue" y="20" width="800" x="20"></rect></svg></div>
+
+    <div id="workArea" style="display: grid; grid-template-columns: 50% 50%; gap: 5px;">
+        
+
+    <div>Periods<input type="button" value="Add Period"><div><div style="width: 95%; background-color: lightsalmon; padding: 2px;"><input type="number" value="-4500000"><input type="number" value="0"><input type="text" value="Earth History"><input type="button" value="-"></div></div></div><div>Events</div></div>
+
+    
+    <div id="area3d">
+        3d Area
+        <!-- Views -->
+    <input id="start_View" type="button" value="Start" class="view">
+    <input id="door_View" type="button" value="Door" class="view">
+    <input id="top_View" type="button" value="Top" class="view">
+
+        <div id="x3Spot"></div>
+    </div>
+    
+
+
+
+
+
+<script>
+
+    timeline = new uTimeline({
+        startTime: -4500000,
+        endTime: 0,
+        description: "Earth History",
+    });
+    timeline.addControls("workArea");
+    timeline.draw2d(
+        params = {
+            divId:"area2d",
+        }, 
+        svgParams = {
+            
+        }
+    );
+    // console.log("add controls")
+    //timeline.addControls("workArea")
+    
+ 
+    
+
+
+
+
+
+    // leave the rest alone for now
+
+
+
+
+
+    
+
+  document.onload = function() {
+
+    //making the view buttons work
+    viewButtons = document.getElementsByClassName('view');
+    
+    for (let i =0; i<viewButtons.length; i++){
+        let element = viewButtons[i];
+        element.addEventListener("click", function(){
+            vid = element.id.replace("_", "");
+            console.log("vid", vid)
+            document.getElementById(vid).setAttribute("set_bind", 'true');
+        })
+    }
+
+      
+  };
+    
+</script>
+
+
+
+
+
+
+</body></html>

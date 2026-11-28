@@ -1,0 +1,19 @@
+      .codeBlock {
+        background-color:bisque;
+        border: 1px solid black;
+      }
+      li {
+        margin-top: 5px;
+      }
+      #x3Spot {
+        border: 8px inset lightskyblue;
+        width: 90%;
+      }
+      #openSCAD {
+        background-color:azure;
+        border: 1px solid black;
+      }
+      .openScadOutput {
+        background-color:azure;
+        border: 1px solid black;
+      }
