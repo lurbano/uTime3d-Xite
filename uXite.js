@@ -253,7 +253,8 @@ class uPrimitive{
     }
 
     remove(){
-        this.transform.remove();
+        this.audioStop();
+        this.scene.removeRootNode(this.transform);
     }
 }
 
