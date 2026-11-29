@@ -1186,7 +1186,7 @@ function parseInputYear(str){
 
 
 
-class XiteTimeline{
+class XiteTimeline{  //replaces timeline3dModel class
     constructor(params={}){
         let defaults = {
             timeline: "",
@@ -1207,33 +1207,72 @@ class XiteTimeline{
         this.browser = this.params.browser;
         this.scene = this.params.scene;
 
+        this.hallLength = this.params.hallLength;
+        this.hallWidth = this.params.hallWidth;
+        this.hallHeight = this.params.hallHeight;
+
         this.ready = this.init()
 
+        this.makeHall();
+        
 
+    }
+
+    async makeHall(){
+        await this.ready;
+        this.floor = this.uX.addBox();
+        this.floor.size(this.hallWidth,0.25,this.hallLength);
+        this.floor.color(1,0,0);
+        //await this.update();
     }
 
     async init(){
 
         this.uX = new uXite(this.browser, this.scene);
-        this.box = this.uX.addBox();
         
-        // //viewpoints area
-        this.viewpoint = this.scene.createNode("Viewpoint");
-        this.viewpoint.position = new X3D.SFVec3f(0, 0, 10);
-        this.viewpoint.set_bind = true;
+        // default hallway viewpoint
+        this.uX.addViewpoint({
+            position    : new X3D.SFVec3f(1, 1.5, 12),
+            orientation : new X3D.SFRotation(0,1,0,0.2),
+            fieldofview : "0.785",
+            centerofrotation: "-1, 1.5, 0",
+            znear       :"-1",
+            zfar        : "-1",
+            description : "(hallway)",
+            bind        : true
+        })
 
-        this.scene.rootNodes.push(this.viewpoint);
+        // perpendicular viewpoint
+        this.uX.addViewpoint({
+            position    : new X3D.SFVec3f(this.panelLength*1.25, 1.5, 0),
+            orientation : new X3D.SFRotation(0,1,0,1.57),
+            fieldofview : "0.785",
+            centerofrotation: "-2,1.5,0",
+            znear       :"-1",
+            zfar        : "-1",
+            description : "(perp.)",
+            bind        : false
+        })
 
+        //this.box = this.uX.addBox();
+        
         await this.browser.replaceWorld(this.scene);
         
     }
+
+
 
 
     async update(){
         await this.ready;
 
-        await this.browser.replaceWorld(this.scene);
+        //await this.browser.replaceWorld(this.scene);
     }
+
+    reload(){
+        this.ready = this.ready.then(() => this.browser.replaceWorld(this.scene));
+    return this.ready;
+}
 
 
     scaleTime(t){ // get z value in the hallway for a given time
